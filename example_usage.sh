@@ -27,6 +27,7 @@ echo "   /help     - Show help"
 echo "   /tools    - List available tools"
 echo "   /exit     - Quit"
 echo "   !ls -la   - Run a shell command"
+echo "   /<tool name> {"json":"args"}
 echo ""
 echo "The agent supports various tools including:"
 echo "  - File operations (read, write, grep)"

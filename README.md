@@ -4,6 +4,12 @@ A lightweight command-line AI agent powered by Bash that executes tasks through 
 
 ## Overview
 
+## Screenshot
+
+![BashAgent in action](image.png)
+
+The agent executing commands in interactive mode.
+
 `agent.bash` is a minimal AI agent implementation that leverages DeepSeek API to interpret natural language commands and execute them in a bash environment. It provides an interactive loop where users can describe tasks, and the agent will generate and execute the appropriate shell commands.
 
 ## Features
@@ -29,8 +35,8 @@ A lightweight command-line AI agent powered by Bash that executes tasks through 
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
-   cd bashagent
+   git clone git@github.com:xandout/agent.bash.git
+   cd agent.bash
    ```
 
 2. Set your DeepSeek API key:

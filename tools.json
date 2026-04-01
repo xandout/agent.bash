@@ -1,0 +1,179 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "read_file",
+      "description": "Read a local file on disk. Use absolute paths when possible.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Path to file"},
+          "offset": {"type": "integer", "description": "1-indexed starting line (optional)", "default": 0},
+          "limit": {"type": "integer", "description": "Number of lines to read (optional)", "default": 0}
+        },
+        "required": ["path"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "write_file",
+      "description": "Write content to a local file on disk. Use absolute paths when possible.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Path to file"},
+          "content": {"type": "string", "description": "Content to write"}
+        },
+        "required": ["path", "content"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "curl",
+      "description": "Fetch a URL via curl (http/https only).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {"type": "string", "description": "http(s) URL"},
+          "method": {"type": "string", "description": "HTTP method", "default": "GET"},
+          "headers": {
+            "type": "array",
+            "description": "Optional headers",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {"type": "string"},
+                "value": {"type": "string"}
+              },
+              "required": ["key", "value"]
+            }
+          },
+          "body": {"type": "string", "description": "Request body for non-GET methods", "default": ""}
+        },
+        "required": ["url"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "sed",
+      "description": "Apply a sed script to a file in-place (macOS sed).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Path to file"},
+          "script": {"type": "string", "description": "Sed script, e.g. s/foo/bar/g"}
+        },
+        "required": ["path", "script"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "jq",
+      "description": "Transform JSON input using a jq filter.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filter": {"type": "string", "description": "jq filter, e.g. .foo | length"},
+          "input": {"type": "string", "description": "JSON text to transform"}
+        },
+        "required": ["filter", "input"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "bash",
+      "description": "Execute a bash command locally and return combined stdout/stderr and exit code.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {"type": "string", "description": "Bash command to run"}
+        },
+        "required": ["command"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "grep",
+      "description": "Search for a pattern in a file or directory using grep.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {"type": "string", "description": "Pattern to search for"},
+          "path": {"type": "string", "description": "File or directory path", "default": "."},
+          "recursive": {"type": "boolean", "description": "Recurse into directories", "default": true},
+          "ignore_case": {"type": "boolean", "description": "Case-insensitive search", "default": false},
+          "line_numbers": {"type": "boolean", "description": "Include line numbers", "default": true},
+          "max_count": {"type": "integer", "description": "Stop after N matches", "default": 200}
+        },
+        "required": ["pattern"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ping",
+      "description": "Ping a host to check network connectivity and measure response time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "host": {"type": "string", "description": "Hostname or IP address to ping"},
+          "count": {"type": "integer", "description": "Number of ping packets to send", "default": 4},
+          "timeout": {"type": "integer", "description": "Timeout in seconds for each ping", "default": 5}
+        },
+        "required": ["host"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "reload_tools",
+      "description": "Reload tools.json (and update the active tool list for subsequent requests).",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "echo",
+      "description": "Echo a message to the terminal.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "message": {"type": "string", "description": "Message to echo"}
+        },
+        "required": ["message"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "python",
+      "description": "Execute Python code and return the output.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "code": {"type": "string", "description": "Python code to execute"}
+        },
+        "required": ["code"]
+      }
+    }
+  }
+]
